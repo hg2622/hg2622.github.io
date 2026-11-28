@@ -3,166 +3,280 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Hanwen Guo</title>
-<meta name="description" content="Hanwen Guo — M.S. student at Carnegie Mellon University, Research Assistant at Zhang Lab, Robotics Institute. Robot navigation, perception, and mapping.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<title>about | Hanwen Guo</title>
+<meta name="description" content="Hanwen Guo — M.S. student at Carnegie Mellon University, Research Assistant in Zhang Lab, Robotics Institute.">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.5.2/css/all.min.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/academicons@1.9.4/css/academicons.min.css">
+<link href="https://fonts.googleapis.com/css?family=Roboto:300,400,500,700|Roboto+Slab:100,300,400,500,700&display=swap" rel="stylesheet">
 <style>
   :root{
-    --bg:#fbfaf7; --ink:#1d2129; --muted:#5e6673; --line:#e4e1da;
-    --accent:#1a3a5c; --accent-soft:#e8eef5; --card:#ffffff;
+    --global-bg-color:#fff; --global-text-color:#000; --global-text-color-light:#666;
+    --global-theme-color:#b509ac; --global-hover-color:#b509ac; --global-footer-bg:#1c1c1d;
+    --global-footer-text:#e8e8e8; --global-divider:rgba(0,0,0,.1); --global-card-bg:#fff;
+    --global-badge-bg:#b509ac; --global-code-bg:#f5f5f5;
   }
-  @media (prefers-color-scheme: dark){
-    :root{ --bg:#14171c; --ink:#e8e9ec; --muted:#a0a7b3; --line:#2a2f38;
-           --accent:#8fb4dd; --accent-soft:#1d2a3a; --card:#1b1f26; }
+  html[data-theme="dark"]{
+    --global-bg-color:#1c1c1d; --global-text-color:#e8e8e8; --global-text-color-light:#e8e8e8;
+    --global-theme-color:#2698ba; --global-hover-color:#2698ba; --global-footer-bg:#000;
+    --global-footer-text:#e8e8e8; --global-divider:#424246; --global-card-bg:#212529; --global-badge-bg:#2698ba;
   }
   *{box-sizing:border-box}
-  html{scroll-behavior:smooth}
-  body{margin:0;background:var(--bg);color:var(--ink);
-       font-family:"Inter",system-ui,-apple-system,"Segoe UI",Arial,sans-serif;
-       font-size:17px;line-height:1.65;-webkit-font-smoothing:antialiased}
-  a{color:var(--accent);text-decoration:none;border-bottom:1px solid transparent;transition:border-color .15s}
-  a:hover{border-bottom-color:var(--accent)}
-  h1,h2,h3{font-family:"Source Serif 4",Georgia,"Times New Roman",serif;font-weight:600;letter-spacing:-.01em;margin:0}
-  .wrap{max-width:860px;margin:0 auto;padding:0 24px}
+  html{font-size:16px}
+  body{margin:0;background:var(--global-bg-color);color:var(--global-text-color);
+       font-family:"Roboto",-apple-system,BlinkMacSystemFont,"Segoe UI","Helvetica Neue",Arial,sans-serif;
+       font-weight:400;line-height:1.5;padding-top:57px;display:flex;flex-direction:column;min-height:100vh}
+  a{color:var(--global-theme-color);text-decoration:none}
+  a:hover{color:var(--global-hover-color);text-decoration:underline}
+  strong{font-weight:700}
+  .container{max-width:900px;margin:0 auto;padding:0 15px;width:100%}
 
-  header{padding:72px 0 40px}
-  .hero{display:flex;gap:36px;align-items:flex-start;flex-wrap:wrap}
-  .avatar{width:150px;height:150px;border-radius:50%;flex:0 0 150px;
-          background:var(--accent);color:#fff;display:flex;align-items:center;justify-content:center;
-          font-family:"Source Serif 4",Georgia,serif;font-size:56px;font-weight:600;letter-spacing:.02em;
-          box-shadow:0 8px 28px rgba(26,58,92,.22)}
-  .hero .text{flex:1 1 380px;min-width:0}
-  h1{font-size:2.6rem;line-height:1.1;margin-bottom:8px}
-  .tagline{color:var(--muted);font-size:1.08rem;margin:0 0 18px}
-  .links{display:flex;flex-wrap:wrap;gap:8px 14px;font-size:.95rem;font-weight:500}
-  .links a{display:inline-flex;align-items:center;gap:6px;padding:6px 12px;border-radius:999px;
-           background:var(--accent-soft);border:none}
-  .links a:hover{filter:brightness(.95)}
-  .links svg{width:15px;height:15px;fill:currentColor}
-
-  section{padding:36px 0;border-top:1px solid var(--line)}
-  h2{font-size:1.45rem;margin-bottom:18px}
-  p{margin:0 0 14px}
-
-  .edu{display:grid;grid-template-columns:1fr auto;gap:4px 24px;margin-bottom:18px}
-  .edu .school{font-weight:600}
-  .edu .deg{color:var(--muted);grid-column:1/-1;margin-top:-2px;font-size:.98rem}
-  .edu .when{color:var(--muted);font-size:.95rem;white-space:nowrap;text-align:right}
-
-  .pub{display:flex;gap:22px;padding:18px;border:1px solid var(--line);border-radius:12px;
-       background:var(--card);margin-bottom:16px;align-items:flex-start}
-  .pub img{width:200px;height:132px;object-fit:cover;border-radius:8px;flex:0 0 200px;background:#000}
-  .pub .body{min-width:0}
-  .pub h3{font-size:1.12rem;line-height:1.35;margin-bottom:4px}
-  .pub .authors{font-size:.95rem;margin-bottom:2px}
-  .pub .authors b{font-weight:600}
-  .pub .venue{color:var(--muted);font-size:.92rem;font-style:italic;margin-bottom:10px}
-  .pub .blurb{font-size:.95rem;color:var(--muted);margin-bottom:10px}
-  .pub .btns{display:flex;flex-wrap:wrap;gap:8px}
-  .pub .btns a{font-size:.85rem;font-weight:500;padding:4px 11px;border-radius:6px;
-               border:1px solid var(--line);background:transparent}
-  .pub .btns a:hover{background:var(--accent-soft);border-color:var(--accent)}
-
-  footer{padding:36px 0 56px;border-top:1px solid var(--line);color:var(--muted);font-size:.9rem}
-
-  @media (max-width:600px){
-    header{padding:48px 0 28px}
-    h1{font-size:2.1rem}
-    .avatar{width:110px;height:110px;flex-basis:110px;font-size:42px}
-    .pub{flex-direction:column}
-    .pub img{width:100%;height:auto;aspect-ratio:3/2;flex-basis:auto}
-    .edu{grid-template-columns:1fr}
-    .edu .when{text-align:left}
+  /* navbar */
+  nav.navbar{position:fixed;top:0;left:0;right:0;z-index:1000;background:var(--global-bg-color);
+             border-bottom:1px solid var(--global-divider);box-shadow:0 2px 2px -2px rgba(0,0,0,.2)}
+  nav.navbar .container{display:flex;align-items:center;justify-content:space-between;height:56px}
+  .navbar-brand{display:flex;align-items:center;gap:0}
+  .navbar-brand a{color:var(--global-text-color);font-size:1.45rem;padding:0 .4rem;line-height:1}
+  .navbar-brand a:hover{color:var(--global-hover-color);text-decoration:none}
+  .navbar-brand .ai-cv{font-size:1.5rem}
+  ul.navbar-nav{list-style:none;margin:0;padding:0;display:flex;align-items:center;gap:0}
+  ul.navbar-nav a{display:block;padding:.5rem .5rem;font-size:.95rem;color:var(--global-text-color-light);font-weight:400}
+  ul.navbar-nav a:hover{color:var(--global-hover-color);text-decoration:none}
+  ul.navbar-nav a.active{color:var(--global-theme-color)}
+  #light-toggle{background:none;border:none;color:var(--global-text-color-light);font-size:1rem;cursor:pointer;padding:.5rem .4rem}
+  #light-toggle:hover{color:var(--global-hover-color)}
+  .navbar-toggler{display:none;background:none;border:none;cursor:pointer;padding:6px;width:36px}
+  .navbar-toggler span{display:block;width:22px;height:2px;background:var(--global-text-color);margin:4px 0;border-radius:1px}
+  @media (max-width:575px){
+    .navbar-toggler{display:block}
+    .navbar-collapse{display:none;position:absolute;top:56px;left:0;right:0;background:var(--global-bg-color);
+                     border-bottom:1px solid var(--global-divider);padding:8px 15px}
+    .navbar-collapse.show{display:block}
+    ul.navbar-nav{flex-direction:column;align-items:flex-start}
   }
+
+  /* post / about */
+  main.container{margin-top:3rem;flex:1}
+  .post-title{font-size:2.5rem;font-weight:400;margin:0 0 .25rem;line-height:1.2}
+  .post-header{margin-bottom:1rem}
+  .profile{float:right;width:30%;max-width:270px;margin:0 0 1.5rem 2rem}
+  .profile img{width:100%;height:auto;border-radius:.25rem;display:block;
+               box-shadow:0 2px 5px 0 rgba(0,0,0,.16),0 2px 10px 0 rgba(0,0,0,.12)}
+  .profile .more-info{margin-top:.5rem;font-family:"Roboto Mono",SFMono-Regular,Menlo,Consolas,monospace;font-size:.95rem;text-align:center}
+  .profile .more-info p{margin:0}
+  .clearfix::after{content:"";display:table;clear:both}
+  article p{margin:0 0 1rem;font-size:.95rem}
+
+  h2{font-size:1.75rem;font-weight:400;margin:1.5rem 0 .75rem}
+  h2 a{color:inherit}
+
+  /* news */
+  .news table{width:100%;border-collapse:collapse;font-size:.95rem}
+  .news th{width:20%;text-align:left;padding:.3rem .3rem;vertical-align:top;font-weight:700;white-space:nowrap}
+  .news td{padding:.3rem .3rem;vertical-align:top}
+
+  /* publications */
+  .publications{margin-top:1rem}
+  .publications h2.bibliography{color:var(--global-divider);margin:1rem 0;text-align:right;font-size:1.75rem;
+       border-top:1px solid var(--global-divider);padding-top:1rem}
+  .publications ol.bibliography{list-style:none;padding:0;margin:0}
+  .publications li{margin-bottom:1.5rem}
+  .publications .row{display:flex;gap:0;flex-wrap:wrap}
+  .publications .abbr{flex:0 0 16.66%;max-width:16.66%;padding:0 15px 0 0}
+  .publications .abbr .badge{display:block;width:100%;background:var(--global-badge-bg);color:#fff;
+       font-size:.75rem;font-weight:700;text-align:center;border-radius:.25rem;padding:.25em .4em;margin-bottom:.5rem;
+       text-decoration:none;border:none}
+  .publications .abbr figure{margin:0}
+  .publications .abbr img.preview{width:100%;max-height:95px;object-fit:contain;border-radius:.25rem;display:block;
+       box-shadow:0 2px 5px 0 rgba(0,0,0,.16),0 2px 10px 0 rgba(0,0,0,.12)}
+  .publications .entry{flex:0 0 66.66%;max-width:66.66%}
+  .publications .title{font-weight:500;font-size:1rem}
+  .publications .author{font-size:.95rem}
+  .publications .author em{font-style:normal;font-weight:700;text-decoration:underline}
+  .publications .more-authors{color:var(--global-text-color-light);text-decoration:underline dotted;cursor:pointer}
+  .publications .periodical{font-size:.95rem;font-style:italic;color:var(--global-text-color-light)}
+  .publications .periodical em{font-style:italic}
+  .publications .links{margin-top:.5rem;display:flex;flex-wrap:wrap;gap:.25rem}
+  .publications .btn{display:inline-block;color:var(--global-text-color);border:1px solid var(--global-text-color);
+       border-radius:.25rem;padding:.2rem .75rem;font-size:.75rem;font-weight:500;cursor:pointer;background:transparent;
+       text-transform:none;line-height:1.5}
+  .publications .btn:hover{background:var(--global-theme-color);border-color:var(--global-theme-color);color:#fff;text-decoration:none}
+  .publications .abstract.hidden{display:none}
+  .publications .abstract{font-size:.9rem;margin-top:.5rem;border-left:3px solid var(--global-divider);padding-left:.75rem}
+  .publications .abstract p{margin:0;font-size:.9rem}
+  @media (max-width:575px){
+    .profile{float:none;width:100%;max-width:100%;margin:0 0 1rem}
+    .publications .abbr{flex:0 0 100%;max-width:100%;padding:0 0 .5rem}
+    .publications .abbr .badge{width:auto;display:inline-block;padding:.25em 1em}
+    .publications .abbr img.preview{max-height:160px}
+    .publications .entry{flex:0 0 100%;max-width:100%}
+    .post-title{font-size:2rem}
+  }
+
+  /* contact icons */
+  .social{text-align:center;margin:3rem 0 2rem}
+  .social a{color:var(--global-text-color);font-size:3.2rem;padding:0 .5rem;line-height:1}
+  .social a:hover{color:var(--global-hover-color);text-decoration:none}
+  .social .ai-cv{font-size:3.4rem}
+
+  footer.sticky-bottom{background:var(--global-footer-bg);color:var(--global-footer-text);font-size:.8rem;
+       text-align:center;padding:1rem 0;margin-top:auto}
+  footer a{color:var(--global-footer-text);text-decoration:underline}
 </style>
 </head>
 <body>
-<div class="wrap">
 
 <header>
-  <div class="hero">
-    <div class="avatar" aria-hidden="true">HG</div>
-    <div class="text">
-      <h1>Hanwen Guo</h1>
-      <p class="tagline">M.S. student, Carnegie Mellon University · Research Assistant, Zhang Lab, Robotics Institute</p>
-      <div class="links">
-        <a href="mailto:kevinguo@andrew.cmu.edu"><svg viewBox="0 0 24 24"><path d="M2 5h20v14H2zm2 2v.5l8 5 8-5V7l-8 5z"/></svg>Email</a>
-        <a href="Hanwen_Guo_Resume.pdf"><svg viewBox="0 0 24 24"><path d="M6 2h8l6 6v14H6zm7 1.5V9h5.5zM8 12h8v2H8zm0 4h8v2H8z"/></svg>Resume</a>
-        <a href="https://github.com/hg2622"><svg viewBox="0 0 24 24"><path d="M12 .5a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2.2c-3.3.7-4-1.6-4-1.6-.6-1.4-1.3-1.8-1.3-1.8-1.1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1.1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.8-1.6-2.7-.3-5.5-1.3-5.5-5.9 0-1.3.5-2.4 1.2-3.2-.1-.3-.5-1.5.1-3.2 0 0 1-.3 3.3 1.2a11.5 11.5 0 0 1 6 0c2.3-1.5 3.3-1.2 3.3-1.2.7 1.7.3 2.9.1 3.2.8.8 1.2 1.9 1.2 3.2 0 4.6-2.8 5.6-5.5 5.9.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A12 12 0 0 0 12 .5z"/></svg>GitHub</a>
-        <a href="https://scholar.google.com/scholar?q=%22Hanwen+Guo%22+GlassGuard"><svg viewBox="0 0 24 24"><path d="M12 3 1 9l11 6 9-4.9V17h2V9zM5 13.2V17c0 2.2 3.1 4 7 4s7-1.8 7-4v-3.8l-7 3.8z"/></svg>Scholar</a>
-        <a href="https://www.linkedin.com/"><svg viewBox="0 0 24 24"><path d="M4 3a2 2 0 1 0 0 4 2 2 0 0 0 0-4zM2 9h4v12H2zm7 0h3.8v1.7c.6-1 1.9-2 3.9-2 4 0 4.3 2.6 4.3 6V21h-4v-5.5c0-1.4 0-3-1.9-3s-2.1 1.4-2.1 2.9V21H9z"/></svg>LinkedIn</a>
-      </div>
+<nav class="navbar" role="navigation">
+  <div class="container">
+    <div class="navbar-brand">
+      <a href="mailto:kevinguo@andrew.cmu.edu" title="Email"><i class="fa-solid fa-envelope"></i></a>
+      <a href="https://scholar.google.com/scholar?q=%22Hanwen+Guo%22+GlassGuard" title="Scholar" target="_blank" rel="noopener"><i class="ai ai-google-scholar"></i></a>
+      <a href="https://github.com/hg2622" title="GitHub" target="_blank" rel="noopener"><i class="fa-brands fa-github"></i></a>
+      <a href="https://www.linkedin.com/" title="LinkedIn" target="_blank" rel="noopener"><i class="fa-brands fa-linkedin"></i></a>
+      <a href="assets/pdf/Hanwen_Guo_CV.pdf" title="CV"><i class="ai ai-cv"></i></a>
+    </div>
+    <button class="navbar-toggler" type="button" aria-label="Toggle navigation" onclick="document.getElementById('navbarNav').classList.toggle('show')">
+      <span></span><span></span><span></span>
+    </button>
+    <div class="navbar-collapse" id="navbarNav">
+      <ul class="navbar-nav">
+        <li><a class="active" href="#">about</a></li>
+        <li><a href="#publications">publications</a></li>
+        <li><a href="https://github.com/hg2622?tab=repositories" target="_blank" rel="noopener">repositories</a></li>
+        <li><a href="assets/pdf/Hanwen_Guo_CV.pdf">CV</a></li>
+        <li><button id="light-toggle" type="button" title="Change theme" aria-label="Change color theme"><i class="fa-solid fa-moon"></i></button></li>
+      </ul>
     </div>
   </div>
+</nav>
 </header>
 
-<section id="about">
-  <h2>About</h2>
-  <p>I am a Master's student at Carnegie Mellon University and a Research Assistant in the
-  <a href="https://www.ri.cmu.edu/">Robotics Institute</a>, working with
-  <a href="https://frc.ri.cmu.edu/~zhangji/">Dr. Ji Zhang</a> in the Zhang Lab.
-  My research is on robot navigation and perception: making autonomous robots see and map
-  the parts of the world that standard sensors miss, and bringing navigation algorithms from
-  paper to physical robots through ROS.</p>
-  <p>Most recently I have worked on <a href="glassguard/">GlassGuard</a>, a verified glass-plane mapping
-  system that lets robots reconstruct and avoid architectural glass, and on <em>SysNav</em>, a cross-embodiment
-  object-navigation system deployed on real robots. I also collaborate with the
-  <a href="https://theairlab.org/">AirLab</a> on 3D object completion and instance segmentation.</p>
-</section>
+<main class="container" role="main">
+<div class="post">
+  <header class="post-header">
+    <h1 class="post-title">Hanwen Guo 郭瀚文</h1>
+  </header>
 
-<section id="education">
-  <h2>Education</h2>
-  <div class="edu">
-    <div class="school">Carnegie Mellon University</div>
-    <div class="when">Aug 2025 – Dec 2026</div>
-    <div class="deg">M.S., Civil and Computer Engineering</div>
-  </div>
-  <div class="edu">
-    <div class="school">New York University, Tandon School of Engineering</div>
-    <div class="when">Jan 2023 – May 2025</div>
-    <div class="deg">B.S., Electrical and Computer Engineering</div>
-  </div>
-</section>
+  <article>
+    <div class="profile">
+      <figure style="margin:0"><img src="assets/img/prof_pic.jpg" alt="Hanwen Guo"></figure>
+      <div class="more-info"><p>Pittsburgh, PA, 2026</p></div>
+    </div>
 
-<section id="publications">
-  <h2>Publications</h2>
+    <div class="clearfix">
+      <p>I am a Master's student at <strong>Carnegie Mellon University</strong> and a Research Assistant in the
+      <a href="https://www.ri.cmu.edu/" target="_blank" rel="noopener">Robotics Institute</a>, where I work in the
+      Zhang Lab advised by Dr. <a href="https://www.ri.cmu.edu/ri-faculty/ji-zhang/" target="_blank" rel="noopener">Ji Zhang</a>.
+      My research is on robot navigation and perception: building systems that let autonomous robots see and map the parts of the
+      world that standard sensors miss, and bringing navigation algorithms from paper to physical robots through ROS.</p>
 
-  <article class="pub">
-    <a href="glassguard/"><img src="glassguard/assets/hero.png" alt="GlassGuard teaser: glass planes reconstructed in a building atrium"></a>
-    <div class="body">
-      <h3><a href="glassguard/">GlassGuard: Verified Glass Plane Mapping for Robot Navigation</a></h3>
-      <div class="authors"><b>Hanwen Guo</b>, Zhengzhi Lin, Yusen Xie, Ji Zhang</div>
-      <div class="venue">Submitted to IEEE Robotics and Automation Letters (RA-L), 2026</div>
-      <p class="blurb">A projection-based theory and system for detecting, verifying, and mapping
-      glass and specular surfaces so robots can navigate safely around them, evaluated on a real robot
-      across indoor, outdoor, daytime, and nighttime scenes.</p>
-      <div class="btns">
-        <a href="glassguard/">Project page</a>
-        <a href="https://arxiv.org/abs/2610.02110">arXiv</a>
-        <a href="https://arxiv.org/pdf/2610.02110">PDF</a>
-        <a href="https://github.com/hg2622/Glass_killer">Code</a>
-      </div>
+      <p>My recent work includes <a href="https://glassguardproject.github.io/" target="_blank" rel="noopener">GlassGuard</a>,
+      a verified glass-plane mapping framework that lets robots reconstruct and avoid architectural glass, and
+      <a href="https://cmu-vln.github.io/" target="_blank" rel="noopener">SysNav</a>, a cross-embodiment object-navigation system
+      deployed on real wheeled, quadruped, and humanoid robots. I also collaborate with the
+      <a href="https://theairlab.org/" target="_blank" rel="noopener">AirLab</a>, advised by Dr.
+      <a href="https://www.ri.cmu.edu/ri-people/wenshan-wang/" target="_blank" rel="noopener">Wenshan Wang</a>,
+      on 3D object completion and instance segmentation.</p>
+
+      <p>Previously, I received my B.S. in Electrical and Computer Engineering at
+      <strong>New York University (NYU)</strong>, Tandon School of Engineering, where I worked with the
+      <a href="https://ai4ce.github.io/" target="_blank" rel="noopener">AI4CE Lab</a> on the DeepSoro spherical robot and served as a
+      sub-team leader of <a href="https://engineering.nyu.edu/research/student-research/vertically-integrated-projects/vip-teams/nyu-self-drive" target="_blank" rel="noopener">NYU Self-Drive</a>.</p>
+    </div>
+
+    <h2><a href="#news" id="news">news</a></h2>
+    <div class="news">
+      <table>
+        <tr><th scope="row">Dec 01, 2025</th><td>I joined the <a href="https://theairlab.org/" target="_blank" rel="noopener">AirLab</a> at CMU as a Research Assistant, working with Dr. Wenshan Wang on 3D object completion.</td></tr>
+        <tr><th scope="row">Oct 01, 2025</th><td>Our paper <a href="https://arxiv.org/abs/2610.02110" target="_blank" rel="noopener">GlassGuard: Verified Glass Plane Mapping for Robot Navigation</a> is on arXiv and submitted to <a href="https://www.ieee-ras.org/publications/ra-l" target="_blank" rel="noopener">RA-L</a>!</td></tr>
+        <tr><th scope="row">Sep 01, 2025</th><td>I joined the Zhang Lab at <a href="https://www.ri.cmu.edu/" target="_blank" rel="noopener">CMU's Robotics Institute</a> as a Research Assistant, advised by Dr. Ji Zhang.</td></tr>
+        <tr><th scope="row">Aug 25, 2025</th><td>I started my M.S. program at <a href="https://www.cmu.edu/" target="_blank" rel="noopener">Carnegie Mellon University</a>!</td></tr>
+        <tr><th scope="row">May 20, 2025</th><td>I graduated from NYU Tandon with a B.S. in Electrical and Computer Engineering.</td></tr>
+      </table>
+    </div>
+
+    <h2><a href="#publications" id="publications">publications</a></h2>
+    <div class="publications">
+      <h2 class="bibliography">2026</h2>
+      <ol class="bibliography">
+
+        <li>
+          <div class="row">
+            <div class="abbr">
+              <abbr class="badge">arXiv</abbr>
+              <figure><img src="assets/img/publication_preview/glassguard-overview.png" class="preview" alt="GlassGuard overview"></figure>
+            </div>
+            <div class="entry" id="guo2026glassguard">
+              <div class="title">GlassGuard: Verified Glass Plane Mapping for Robot Navigation</div>
+              <div class="author"><em>Hanwen Guo</em>, Zhengzhi Lin, Yusen Xie, and Ji Zhang</div>
+              <div class="periodical"><em>arXiv preprint arXiv:2610.02110</em>, 2026 · Submitted to IEEE Robotics and Automation Letters</div>
+              <div class="links">
+                <a class="btn abstract-toggle" role="button">Abs</a>
+                <a href="https://arxiv.org/abs/2610.02110" class="btn" target="_blank" rel="noopener">HTML</a>
+                <a href="https://arxiv.org/pdf/2610.02110" class="btn" target="_blank" rel="noopener">PDF</a>
+                <a href="https://github.com/glassguardproject/GlassGuard" class="btn" target="_blank" rel="noopener">Code</a>
+                <a href="https://glassguardproject.github.io/" class="btn" target="_blank" rel="noopener">Website</a>
+              </div>
+              <div class="abstract hidden"><p>Transparent and specular surfaces pose a serious challenge to LiDAR-based SLAM and navigation because laser returns may pass through glass, leaving collision boundaries absent from the map. Prior work attempts to reconstruct the missing surfaces, but inaccurate obstacle placement can create the opposite failure: contamination of traversable free space. Recognizing this dual requirement, we present GlassGuard, a navigation-oriented framework for reconstructing planar architectural glass from complementary visual and LiDAR evidence. We formulate success in terms of both glass coverage and free-space contamination and apply this principle throughout proposal verification and global map construction. A foundation vision model provides glass-instance masks, structural 3D cues generate metric plane hypotheses, and depth-free 2D projective geometry checks their orientations before they enter a consolidated global map. We evaluate GlassGuard in nine building-scale scenes spanning diverse glass structures, spatial scales, and lighting conditions, with more than one hour and 2.1 km of real-world robot traversal. GlassGuard achieves 85% of total glass coverage for its panoramic version. Under identical pinhole inputs, GlassGuard achieves 82% total coverage, compared with at most 61% for the evaluated baselines, while producing 5-17x fewer false voxels per frame.</p></div>
+            </div>
+          </div>
+        </li>
+
+        <li>
+          <div class="row">
+            <div class="abbr">
+              <abbr class="badge">RA-L</abbr>
+              <figure><img src="assets/img/publication_preview/sysnav-overview.png" class="preview" alt="SysNav overview"></figure>
+            </div>
+            <div class="entry" id="zhu2026sysnav">
+              <div class="title">SysNav: Multi-Level Systematic Cooperation Enables Real-World, Cross-Embodiment Object Navigation</div>
+              <div class="author">Haokun Zhu, Zongtai Li, Zihan Liu, <em>Hanwen Guo</em>, and
+                <span class="more-authors" data-full="Zhengzhi Lin, Yuxin Cai, Guofei Chen, Chen Lv, Wenshan Wang, Jean Oh, Ji Zhang" title="click to view 7 more authors">7 more authors</span></div>
+              <div class="periodical"><em>IEEE Robotics and Automation Letters</em>, 2026</div>
+              <div class="links">
+                <a class="btn abstract-toggle" role="button">Abs</a>
+                <a href="https://arxiv.org/abs/2603.06914" class="btn" target="_blank" rel="noopener">HTML</a>
+                <a href="https://arxiv.org/pdf/2603.06914" class="btn" target="_blank" rel="noopener">PDF</a>
+                <a href="https://github.com/zwandering/SysNav" class="btn" target="_blank" rel="noopener">Code</a>
+                <a href="https://cmu-vln.github.io/" class="btn" target="_blank" rel="noopener">Website</a>
+              </div>
+              <div class="abstract hidden"><p>Object navigation (ObjectNav) in real-world environments is a complex problem that requires simultaneously addressing multiple challenges, including complex spatial structure, long-horizon planning and semantic understanding. In this work, we formulate real-world ObjectNav as a system-level problem and introduce SysNav, a three-level ObjectNav system designed for real-world cross-embodiment deployment. SysNav decouples semantic reasoning, navigation planning and motion control to ensure robustness and generalizability. At the high level, we summarize the environment into a structured scene representation and leverage VLMs to provide semantic-grounded navigation guidance. At the mid level, we introduce a hierarchical room-based navigation strategy that reserves VLM guidance for room-level decisions. At the low level, planned waypoints are executed through embodiment-specific motion control modules. We deploy our system on three embodiments, a custom-built wheeled robot, the Unitree Go2 quadruped and the Unitree G1 humanoid, and conduct 190 real-world experiments, achieving substantial improvements in both success rate and navigation efficiency.</p></div>
+            </div>
+          </div>
+        </li>
+
+      </ol>
+    </div>
+
+    <div class="social">
+      <a href="mailto:kevinguo@andrew.cmu.edu" title="Email"><i class="fa-solid fa-envelope"></i></a>
+      <a href="https://scholar.google.com/scholar?q=%22Hanwen+Guo%22+GlassGuard" title="Scholar" target="_blank" rel="noopener"><i class="ai ai-google-scholar"></i></a>
+      <a href="https://github.com/hg2622" title="GitHub" target="_blank" rel="noopener"><i class="fa-brands fa-github"></i></a>
+      <a href="https://www.linkedin.com/" title="LinkedIn" target="_blank" rel="noopener"><i class="fa-brands fa-linkedin"></i></a>
+      <a href="assets/pdf/Hanwen_Guo_CV.pdf" title="CV"><i class="ai ai-cv"></i></a>
     </div>
   </article>
+</div>
+</main>
 
-  <article class="pub">
-    <div class="body">
-      <h3>SysNav: Multi-Level Systematic Cooperation Enables Real-World, Cross-Embodiment Object Navigation</h3>
-      <div class="authors">Haokun Zhu, Zongtai Li, Zihan Liu, <b>Hanwen Guo</b>, Zhengzhi Lin, Yuxin Cai, Guofei Chen, Chen Lv, Wenshan Wang, Jean Oh, Ji Zhang</div>
-      <div class="venue">IEEE Robotics and Automation Letters (RA-L), 2026</div>
-      <div class="btns">
-        <a href="https://arxiv.org/abs/2603.06914">arXiv</a>
-        <a href="https://arxiv.org/pdf/2603.06914">PDF</a>
-      </div>
-    </div>
-  </article>
-</section>
-
-<footer>
-  Hanwen Guo · <a href="mailto:kevinguo@andrew.cmu.edu">kevinguo@andrew.cmu.edu</a> · Pittsburgh, PA
+<footer class="sticky-bottom">
+  <div class="container">© Copyright 2026 Hanwen Guo. Layout inspired by the <a href="https://github.com/alshedivat/al-folio" target="_blank" rel="noopener">al-folio</a> theme. Hosted by <a href="https://pages.github.com/" target="_blank" rel="noopener">GitHub Pages</a>.</div>
 </footer>
 
-</div>
+<script>
+  document.querySelectorAll('.abstract-toggle').forEach(function(b){
+    b.addEventListener('click',function(){ b.closest('.entry').querySelector('.abstract').classList.toggle('hidden'); });
+  });
+  document.querySelectorAll('.more-authors').forEach(function(s){
+    s.addEventListener('click',function(){ var f=s.getAttribute('data-full'); var t=s.textContent===f?s.getAttribute('data-short')||'7 more authors':f; s.setAttribute('data-short', s.textContent===f?s.getAttribute('data-short'):s.textContent); s.textContent=t; });
+  });
+  (function(){
+    var root=document.documentElement, btn=document.getElementById('light-toggle'), icon=btn.querySelector('i');
+    function apply(t){ if(t==='dark'){root.setAttribute('data-theme','dark');icon.className='fa-solid fa-sun';} else {root.removeAttribute('data-theme');icon.className='fa-solid fa-moon';} }
+    var saved=null; try{saved=localStorage.getItem('theme');}catch(e){}
+    apply(saved||(window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'));
+    btn.addEventListener('click',function(){ var d=root.getAttribute('data-theme')==='dark'; apply(d?'light':'dark'); try{localStorage.setItem('theme',d?'light':'dark');}catch(e){} });
+  })();
+</script>
 </body>
 </html>
